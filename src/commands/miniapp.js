@@ -425,12 +425,26 @@ function serveBuild(res, app, pathname, headOnly) {
   res.end(body);
 }
 
-function injectDevPage(html, token) {
+export function injectDevPage(html, token) {
   const script = browserScript(signInitData(DEV_USER, Math.floor(Date.now() / 1000), token));
   const tag = `<script data-tgpilot-dev>${script}</script>`;
-  const closing = /<\/body\s*>/i.exec(html);
-  if (!closing) return html + tag;
-  return html.slice(0, closing.index) + tag + html.slice(closing.index);
+
+  // Pages reach for window.Telegram as soon as their own first script runs, so
+  // the stand-in goes where telegram-web-app.js would: ahead of every page
+  // script. Injecting at the end of <body> is too late for inline scripts.
+  //
+  // A page that loads the official file gets the stand-in right after it,
+  // because the official one would otherwise replace what we just defined.
+  const official = /<script[^>]*telegram-web-app\.js[^>]*>\s*<\/script>/i.exec(html);
+  const anchor = official || /<head[^>]*>/i.exec(html);
+  if (anchor) {
+    const at = anchor.index + anchor[0].length;
+    return html.slice(0, at) + tag + html.slice(at);
+  }
+
+  // A fragment without a head still gets the stand-in first, so no page script
+  // can run before it exists.
+  return tag + html;
 }
 
 function statFile(target) {

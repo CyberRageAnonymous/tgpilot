@@ -14,7 +14,7 @@ test.before(async () => {
   token = cloud.mintToken();
   proj = new Project(cloud, token, 'miniapp');
   proj.write('tgcloud.jsonc', '{\n  "static": { "source": "dist", "spa": true }\n}\n');
-  proj.write('dist/index.html', '<!doctype html><html><head><title>App</title></head><body><div id="root"></div></body></html>\n');
+  proj.write('dist/index.html', '<!doctype html><html><head><title>App</title><script>var early = window.Telegram;</script></head><body><div id="root"></div></body></html>\n');
   proj.write('dist/assets/app.js', 'export const x = 1;\n');
   proj.write(
     'tgcloud/endpoints/echo.js',
@@ -71,7 +71,7 @@ test('the build is served with the Telegram stand-in injected', async () => {
   assert.match(html, /Telegram = window.Telegram/);
   assert.match(html, /Serverless: \{/);
   assert.match(html, /EventSource\('\/__tgpilot\/hmr'\)/);
-  assert.ok(html.indexOf('<script data-tgpilot-dev>') < html.indexOf('</body>'), 'the script runs before the page ends');
+  assert.ok(html.indexOf('<script data-tgpilot-dev>') < html.indexOf('var early'), 'the stand-in exists before the page first looks for it');
 
   const asset = await at(port, '/assets/app.js');
   assert.equal(asset.status, 200);

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'crypto';
-import { signInitData, parseInitData } from '../../src/commands/miniapp.js';
+import { signInitData, parseInitData, injectDevPage } from '../../src/commands/miniapp.js';
 import { browserScript } from '../../src/commands/miniapp-browser.js';
 
 const USER = { id: 4242, first_name: 'Ada', username: 'ada' };
@@ -52,6 +52,37 @@ test('the injected script survives init data containing a script tag', () => {
   const script = browserScript('user=</script>&auth_date=1');
   assert.ok(!script.includes('</script>'), 'the payload is escaped before it is embedded');
   assert.ok(script.includes('\\u003c/script'), 'the angle bracket became an escape sequence');
+});
+
+// window.Telegram has to exist by the time the page's own first script runs,
+// which is what the real telegram-web-app.js guarantees by sitting in <head>.
+test('the stand-in is injected ahead of every page script', () => {
+  const html = '<!doctype html><html><head><title>App</title>' +
+    '<script>var early = window.Telegram;</script></head>' +
+    '<body><script>var late = window.Telegram;</script></body></html>';
+  const out = injectDevPage(html, 'app100:s3cr3t');
+
+  const shim = out.indexOf('<script data-tgpilot-dev>');
+  assert.ok(shim > out.indexOf('<head'), 'it lands inside the head');
+  assert.ok(shim < out.indexOf('var early'), 'the first page script sees it');
+  assert.ok(shim < out.indexOf('var late'), 'so does every script after it');
+});
+
+test('a page loading the official script keeps the stand-in on top', () => {
+  const html = '<html><head><script src="https://telegram.org/js/telegram-web-app.js"></script>' +
+    '<script>var page = window.Telegram.WebApp;</script></head><body></body></html>';
+  const out = injectDevPage(html, 'app100:s3cr3t');
+
+  const official = out.indexOf('telegram-web-app.js');
+  const shim = out.indexOf('<script data-tgpilot-dev>');
+  assert.ok(shim > official, 'the official script runs first');
+  assert.ok(shim < out.indexOf('var page'), 'and the stand-in replaces it before the page looks');
+});
+
+test('markup with no head still gets the stand-in first', () => {
+  const out = injectDevPage('<div id="root"><script>var x = window.Telegram;</script></div>', 'app100:s3cr3t');
+  assert.ok(out.startsWith('<script data-tgpilot-dev>'));
+  assert.ok(out.indexOf('<script data-tgpilot-dev>') < out.indexOf('var x'));
 });
 
 test('the stand-in builds itself from nothing but a window and a document', () => {
