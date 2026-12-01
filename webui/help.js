@@ -50,6 +50,11 @@ export const HELP = {
       code: 'tgpilot bot\ntgpilot bot name "Weather Fox"\ntgpilot bot menu https://example.com/app Open',
     },
     {
+      title: 'Developing the Mini App locally',
+      text: 'The Mini App does not have to be published to be tried. tgpilot miniapp dev serves the build folder from this machine: saving a file reloads the page, Telegram.WebApp is a stand-in with a fake user and the bottom buttons on screen, and Serverless.call runs tgcloud/endpoints/<name> in the cloud against the code that is on disk right now.',
+      code: 'tgpilot miniapp dev\ntgpilot miniapp dev --port 5000',
+    },
+    {
       title: 'When the cloud cannot be reached',
       text: 'The Network card says how this machine reaches the cloud: the proxy that is running, the DNS answer and the route. If telegram.org is blocked on your network, point tgpilot at a proxy — HTTP or SOCKS5, the kind is detected on its own.',
       code: 'export TGPILOT_PROXY=socks5://127.0.0.1:10808\ntgpilot ping',
@@ -61,6 +66,7 @@ export const HELP = {
         'tgpilot diff — the changes, line by line',
         'tgpilot push — deploy the changes',
         'tgpilot run message \'{"text":"hi"}\' — run a handler in the cloud',
+        'tgpilot miniapp dev — the Mini App, served from this folder',
         'tgpilot migrate — walk through the database changes',
         'tgpilot webhook — the webhook state',
         'tgpilot logs — the journal of this tool',
@@ -127,6 +133,11 @@ export const HELP = {
       code: 'tgpilot bot\ntgpilot bot name "Weather Fox"\ntgpilot bot menu https://example.com/app Open',
     },
     {
+      title: 'توسعه‌ی مینی‌اپ به‌صورت محلی',
+      text: 'برای امتحان کردن مینی‌اپ لازم نیست چیزی را منتشر کنی. دستور tgpilot miniapp dev پوشه‌ی بیلد را روی همین ماشین سرو می‌کند: با هر ذخیره، صفحه دوباره بارگذاری می‌شود؛ شی Telegram.WebApp جایگزینی محلی است با یک کاربر ساختگی و دکمه‌های پایین صفحه؛ و Serverless.call ماژول tgcloud/endpoints/<name> را در کلود با همان کدی که الان روی دیسک است اجرا می‌کند.',
+      code: 'tgpilot miniapp dev\ntgpilot miniapp dev --port 5000',
+    },
+    {
       title: 'وقتی کلود در دسترس نیست',
       text: 'کارت «شبکه» می‌گوید این دستگاه چطور به کلود می‌رسد: پروکسی‌ای که در حال اجراست، جواب DNS و مسیر. اگر تلگرام روی شبکه‌ات بسته است، tgpilot را به یک پروکسی بده — HTTP یا SOCKS5، نوعش خودکار تشخیص داده می‌شود.',
       code: 'export TGPILOT_PROXY=socks5://127.0.0.1:10808\ntgpilot ping',
@@ -138,6 +149,7 @@ export const HELP = {
         'tgpilot diff — تغییرات، خط‌به‌خط',
         'tgpilot push — انتشار تغییرات',
         'tgpilot run message \'{"text":"hi"}\' — اجرای یک هندلر در کلود',
+        'tgpilot miniapp dev — مینی‌اپ، سرو‌شده از همین پوشه',
         'tgpilot migrate — گام‌به‌گام روی تغییرات دیتابیس',
         'tgpilot webhook — وضعیت وب‌هوک',
         'tgpilot logs — دفترچه‌ی این ابزار',
@@ -204,6 +216,11 @@ export const HELP = {
       code: 'tgpilot bot\ntgpilot bot name "Weather Fox"\ntgpilot bot menu https://example.com/app Open',
     },
     {
+      title: '在本地开发小程序',
+      text: '不必先发布就能试用小程序。tgpilot miniapp dev 会把构建目录从本机提供出来：保存文件页面就会重新加载，Telegram.WebApp 是本地替身，带一个假用户和屏幕底部的按钮，Serverless.call 则用磁盘上当前的代码在云端运行 tgcloud/endpoints/<name>。',
+      code: 'tgpilot miniapp dev\ntgpilot miniapp dev --port 5000',
+    },
+    {
       title: '连不上云端时',
       text: '「网络」卡片会说明这台机器如何连到云端：正在运行的代理、DNS 的回答和路由。如果你的网络屏蔽了 telegram.org，就给 tgpilot 指一个代理 —— HTTP 或 SOCKS5 都行，类型会自动识别。',
       code: 'export TGPILOT_PROXY=socks5://127.0.0.1:10808\ntgpilot ping',
@@ -215,6 +232,7 @@ export const HELP = {
         'tgpilot diff — 逐行查看改动',
         'tgpilot push — 发布改动',
         'tgpilot run message \'{"text":"hi"}\' — 在云端运行处理器',
+        'tgpilot miniapp dev — 从这个目录提供小程序',
         'tgpilot migrate — 逐步走过数据库改动',
         'tgpilot webhook — webhook 状态',
         'tgpilot logs — 本工具的日志',
@@ -281,6 +299,11 @@ export const HELP = {
       code: 'tgpilot bot\ntgpilot bot name "Weather Fox"\ntgpilot bot menu https://example.com/app Open',
     },
     {
+      title: 'Разработка мини-приложения на этом компьютере',
+      text: 'Чтобы попробовать мини-приложение, ничего не нужно публиковать. Команда tgpilot miniapp dev отдаёт папку сборки с этого компьютера: при сохранении файла страница перезагружается, Telegram.WebApp заменён локальной заглушкой с вымышленным пользователем и кнопками на экране, а Serverless.call запускает tgcloud/endpoints/<name> в облаке на коде, который сейчас лежит на диске.',
+      code: 'tgpilot miniapp dev\ntgpilot miniapp dev --port 5000',
+    },
+    {
       title: 'Когда облако недоступно',
       text: 'Карточка «Сеть» показывает, как эта машина доходит до облака: работающий прокси, ответ DNS и маршрут. Если telegram.org заблокирован, укажите tgpilot прокси — HTTP или SOCKS5, тип определяется сам.',
       code: 'export TGPILOT_PROXY=socks5://127.0.0.1:10808\ntgpilot ping',
@@ -292,6 +315,7 @@ export const HELP = {
         'tgpilot diff — изменения построчно',
         'tgpilot push — развернуть изменения',
         'tgpilot run message \'{"text":"hi"}\' — выполнить обработчик в облаке',
+        'tgpilot miniapp dev — мини-приложение, отданное из этой папки',
         'tgpilot migrate — пройти по изменениям базы данных',
         'tgpilot webhook — состояние вебхука',
         'tgpilot logs — журнал инструмента',

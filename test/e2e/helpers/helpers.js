@@ -111,6 +111,34 @@ export function startStudio(proj, port) {  const child = spawn(process.execPath,
   });
 }
 
+// Same mechanics, but a persistent child process for the local Mini App server.
+export function startMiniapp(proj, port) {
+  const child = spawn(process.execPath, [BIN, 'miniapp', 'dev', '--port', String(port)], {
+    cwd: proj.dir,
+    env: proj.env,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  child.stdout.setEncoding('utf-8');
+  child.stderr.setEncoding('utf-8');
+  return new Promise((resolve, reject) => {
+    let out = '';
+    const timer = setTimeout(() => reject(new Error(`miniapp dev did not start: ${out}`)), 8000);
+    const onData = (chunk) => {
+      out += chunk;
+      if (chunk.includes('miniapp dev → http://')) {
+        clearTimeout(timer);
+        resolve(child);
+      }
+    };
+    child.stdout.on('data', onData);
+    child.stderr.on('data', onData);
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      reject(new Error(`miniapp dev exited with ${code}: ${out}`));
+    });
+  });
+}
+
 export function freePort() {
   return new Promise((resolve, reject) => {
     const srv = net.createServer();

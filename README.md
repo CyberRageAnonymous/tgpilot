@@ -100,6 +100,20 @@ block at a build output folder:
 keeps a hash-based snapshot in `.tgpilot/static.json` and prints the public
 URL of the Mini App. `"static": false` takes the build back down.
 
+### Developing it locally
+
+`tgpilot miniapp dev` serves that same build folder from this machine:
+
+```bash
+tgpilot miniapp dev                # http://127.0.0.1:4173, --port to move it
+```
+
+Saving a file reloads the page, `Telegram.WebApp` is a local stand-in with a
+fake user and the bottom buttons drawn on screen, and
+`Telegram.WebApp.Serverless.call` runs `tgcloud/endpoints/<name>` in the cloud
+against the code that is on disk right now — no deploy, no real Telegram
+session. The endpoint's own logs land in the terminal as they happen.
+
 ## The bot's own profile
 
 A bot is more than its code. `tgpilot bot` shows what Telegram holds — the

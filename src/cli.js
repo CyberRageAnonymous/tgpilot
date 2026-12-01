@@ -8,7 +8,7 @@ import { requireCurrentLayout } from './project/root.js';
 // layout; init/login/upgrade/web are exempt (web routes a project only once
 // it exists, and those must be able to create or move it).
 const MODULE_COMMANDS = new Set([
-  'add', 'status', 'diff', 'push', 'pull', 'fetch', 'reset', 'run', 'migrate', 'webhook', 'logs',
+  'add', 'status', 'diff', 'push', 'pull', 'fetch', 'reset', 'run', 'migrate', 'webhook', 'logs', 'miniapp',
 ]);
 
 const USAGE = `tgpilot — write, run and deploy Telegram Serverless bots from the terminal
@@ -34,6 +34,7 @@ Commands:
   backups         list the saved copies
   restore <id>    put a saved copy back (the current state is saved first)
   web             open the studio in a browser
+  miniapp dev     serve the Mini App build locally, with hot reload
   upgrade         move an old project layout under tgcloud/
 
 Global:
@@ -112,6 +113,10 @@ export async function main(argv) {
     case 'web': {
       const { registerWeb } = await import('./commands/web.js');
       return registerWeb(rest);
+    }
+    case 'miniapp': {
+      const { registerMiniapp } = await import('./commands/miniapp.js');
+      return registerMiniapp(rest);
     }
     case 'upgrade': {
       const { registerUpgrade } = await import('./commands/upgrade.js');
